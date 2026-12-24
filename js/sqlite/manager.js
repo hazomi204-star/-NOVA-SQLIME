@@ -4,7 +4,8 @@ import dumper from "./dumper.js";
 import github from "../github.js";
 import { SQLite } from "./db.js";
 
-// global SQLite WASM API object.
+// SQLite WebAssembly is loaded from the official, version-pinned SQLite npm distribution.
+const SQLITE_WASM_MODULE = "https://cdn.jsdelivr.net/npm/@sqlite.org/sqlite-wasm@3.54.1-build1/dist/index.mjs";
 let sqlite3;
 // resolves to the SQLite WASM API object once it's initialized.
 let loading;
@@ -19,7 +20,7 @@ const CONFIG = {
 // using the SQLite WASM API.
 async function init(name, path) {
     if (!loading) {
-        loading = sqlite3InitModule(CONFIG).then((api) => {
+        loading = import(SQLITE_WASM_MODULE).then(({ default: sqlite3InitModule }) => sqlite3InitModule(CONFIG)).then((api) => {
             console.log(`Loaded SQLite ${api.capi.sqlite3_libversion()}`);
             return api;
         });
