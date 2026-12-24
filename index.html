@@ -11,15 +11,15 @@
     <meta name="description" content="Sqlime is an online SQLite playground for debugging and sharing SQL snippets.">
     <meta property="og:description"
         content="Sqlime is an online SQLite playground for debugging and sharing SQL snippets." />
-    <meta property="og:url" content="https://sqlime.org/" />
+    <meta property="og:url" content="https://hazomi204-star.github.io/-NOVA-SQLIME/" />
     <meta property="og:image" content="https://sqlime.org/img/cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
 
-    <link rel="icon" href="/img/favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
-    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <link rel="icon" href="./img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+    <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
 
     <link rel="stylesheet" href="css/core.css">
     <link rel="stylesheet" href="css/layout.css">
@@ -33,7 +33,7 @@
         <header class="header">
             <h1>
                 <a id="reset" href="./" class="header-logo">
-                    <img src="/img/favicon-64x64.png">
+                    <img src="./img/favicon-64x64.png">
                 </a>
                 <span>SQLite Playground</span> &nbsp;//
                 <db-name id="db-name" class="db-name"></db-name>
@@ -56,7 +56,7 @@
         </section>
     </div>
 
-    <script src="./js/sqlite/sqlite3.js"></script>
+    <!-- SQLite WebAssembly is loaded from the pinned official SQLite npm distribution in manager.js. -->
     <script type="module" src="js/components/copy-link.js"></script>
     <script type="module" src="js/components/db-name.js"></script>
     <script type="module" src="js/components/toolbar.js"></script>
